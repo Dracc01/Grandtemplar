@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r1sk-build
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,8 +23,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Siapkan kunci tanda tangan tetap
+        run: |
+          mkdir -p ci ~/.android
+          git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main || true
+          if git cat-file -e origin/main:ci/debug.keystore 2>/dev/null; then
+            git show origin/main:ci/debug.keystore > ci/debug.keystore
+            echo "NEW_KEY=0" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -keystore ci/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 36500 -dname "CN=R1SK,O=Grandtemplar,C=ID"
+            echo "NEW_KEY=1" >> "$GITHUB_ENV"
+          fi
+          cp ci/debug.keystore ~/.android/debug.keystore
       - run: mkdir -p www && cp index.html www/
-      - name: Buat ikon
+      - name: Buat ikon dan splash
         run: |
           pip install pillow numpy
           python - <<'EOF'
@@ -71,16 +88,38 @@ jobs:
           bg=plate(1024);bg.save('assets/icon-background.png')
           art(.62).save('assets/icon-foreground.png')
           Image.alpha_composite(bg,art(.80)).save('assets/icon-only.png')
+          S2=2732
+          sp=plate(S2);coin=art(1.0).resize((810,810),Image.LANCZOS)
+          sp.alpha_composite(coin,((S2-810)//2,(S2-810)//2))
+          sp.convert('RGB').save('assets/splash.png');sp.convert('RGB').save('assets/splash-dark.png')
 
           EOF
       - run: npm init -y
-      - run: npm i @capacitor/core@6 @capacitor/android@6 @capacitor/cli@6 @capacitor/assets@3
+      - run: npm i @capacitor/core@6 @capacitor/android@6 @capacitor/cli@6 @capacitor/assets@3 @capacitor/filesystem@6 @capacitor/share@6
       - run: npx cap init "R1SK" com.r1sk.app --web-dir www
+      - name: Latar belakang gelap
+        run: |
+          if [ -f capacitor.config.json ]; then
+            python3 -c "import json;c=json.load(open('capacitor.config.json'));c['backgroundColor']='#050606';c.setdefault('android',{})['backgroundColor']='#050606';json.dump(c,open('capacitor.config.json','w'),indent=2)"
+          fi
       - run: npx cap add android
-      - run: npx capacitor-assets generate --android
+      - name: Kunci layar potret
+        run: sed -i 's/<activity /<activity android:screenOrientation="portrait" /' android/app/src/main/AndroidManifest.xml || true
+      - run: npx capacitor-assets generate --android || (rm -f assets/splash.png assets/splash-dark.png && npx capacitor-assets generate --android)
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: R1SK-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Simpan kunci ke repo (sekali saja)
+        if: env.NEW_KEY == '1'
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          git checkout -B keyadd origin/main
+          git add -f ci/debug.keystore
+          git commit -m "Tambah kunci tanda tangan tetap (R1SK)"
+          git push origin keyadd:main
