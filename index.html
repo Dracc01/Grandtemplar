@@ -54,6 +54,11 @@ h2{font-size:28px;margin:18px 0 4px;font-weight:600;letter-spacing:-.01em}
 .stp{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:5px 8px;background:var(--card)}.stp button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);font-size:18px;cursor:pointer}.stp b{font-variant-numeric:tabular-nums;font-size:16px}
 .cs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cs .mut{margin-bottom:4px}
 .pv{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;word-break:break-word}
+#pbo{position:fixed;inset:0;z-index:36;background:#050606;color:#eceee9;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}#pbo[hidden]{display:none}#pbo .eb .x{color:#8b918c}#pbo .eb .x.on{color:#eceee9}.pbt{font-weight:600;letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:#aab0b4;margin-left:6px}
+.pbw{perspective:900px;padding:2px 10px 0}#pbsv{width:100%;height:auto;display:block;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#14171a,#0a0c0d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.pbd{display:flex;gap:6px;justify-content:center;margin:12px 0 2px}.pbd button{width:22px;height:6px;border-radius:6px;border:0;background:#262a2c;padding:0;cursor:pointer;transition:all .25s}.pbd .dn{background:#6d7378}.pbd .on{background:#e4e8ea;width:34px}
+.pbc{padding:8px 22px;flex:1;overflow:auto}.pbc h3{margin:0 0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em}.pbc p{margin:0 0 10px;font-size:15.5px;line-height:1.55;color:#bfc5c9}.pbc b{color:#fff;font-weight:600}.pbc .btn{background:#e4e8ea;color:#0b0c0d}
+.pbn{display:flex;justify-content:center;align-items:center;gap:12px;padding:6px 14px 16px}.pbn button{width:46px;height:46px;border-radius:50%;border:1px solid #2c3033;background:#0d0f10;color:#cfd4d8;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.pbn button.big{width:60px;height:60px;background:linear-gradient(145deg,#f4f6f7,#a9b0b5);color:#111;border:0}.pbn button.txt{font:600 13px inherit;font-family:inherit;width:54px;border-radius:99px}.pbn button:active{transform:scale(.93)}
 .ag{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.ac{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer}.ac .x{position:absolute;top:6px;right:8px;font-size:15px}.kt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}.ac b{display:block;margin:8px 0 2px}.am{font-size:24px;font-weight:600;color:var(--fg)}
 .pill{display:flex;gap:10px;justify-content:center;margin:12px auto;border:1px solid var(--line);border-radius:12px;padding:8px 14px;width:max-content;max-width:100%;font-size:14px}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -116,7 +121,8 @@ section{display:none}section.on{display:block}
 
 <section id="library">
   <h2>Jurnal</h2>
-  <div class="row"><input id="ls" placeholder="Cari catatan"><button class="btn ghost" id="bnew">+ Backtest</button></div>
+  <div class="row"><input id="ls" placeholder="Cari catatan"></div>
+  <div class="row"><button class="btn ghost" id="bnew">+ Backtest</button><button class="btn ghost" id="pbn">▶ Playbook</button></div>
   <div class="chs" id="lc"></div>
   <div class="nl" id="ll"></div>
   <button class="fab" id="fb" aria-label="Catatan baru">+</button>
@@ -168,6 +174,15 @@ section{display:none}section.on{display:block}
     <button class="x" id="bx2" aria-label="Hapus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button></div>
   <div class="ec" id="bf"></div>
 </div>
+<div id="pbo" hidden>
+  <div class="eb"><button class="x" id="pbk" aria-label="Kembali">‹</button><span class="pbt">Playbook</span><span class="sp"></span>
+    <button class="x" id="pbp" aria-label="Latihan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="x" id="pba" aria-label="Acak"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg></button></div>
+  <div class="pbw" id="pbw"><svg id="pbsv" viewBox="0 0 360 300" aria-hidden="true"></svg></div>
+  <div class="pbd" id="pbd"></div>
+  <div class="pbc" id="pbc"></div>
+  <div class="pbn"><button id="pbv" aria-label="Sebelumnya"></button><button id="pbl" class="big" aria-label="Putar"></button><button id="pbx" aria-label="Berikutnya"></button><button id="pbr2" aria-label="Ulang"></button><button id="pbs3" class="txt" aria-label="Kecepatan">1×</button></div>
+</div>
 <div id="sp"><svg id="sk" viewBox="0 0 400 560" aria-hidden="true"><defs>
 <linearGradient id="sm" gradientUnits="userSpaceOnUse" x1="28" y1="8" x2="72" y2="92"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".32" stop-color="#c3c9cd"/><stop offset=".52" stop-color="#7d848a"/><stop offset=".74" stop-color="#b0b7bb"/><stop offset="1" stop-color="#e2e6e8"/></linearGradient>
 <linearGradient id="bd"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -191,7 +206,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function $(i){return document.getElementById(i)}
 function fmt(v,u){var s=(v>0?"+":v<0?"−":"")+(u=="r"?Math.abs(v).toFixed(2).replace(/\.?0+$/,"")+"R":"$"+Math.abs(v).toFixed(2).replace(/\.00$/,""));return s}
 function cls(v){return v>0?"pos":v<0?"neg":""}
-var EN={"Beranda":"Home","Jurnal":"Journal","Akun":"Account","Abadi":"Timeless","Video dan kata-kata yang membuatmu tetap jalan.":"Videos and words that keep you going.","Belum ada video. Ketuk + untuk menambahkan video motivasimu.":"No videos yet. Tap + to add your motivation videos.","Tulis kata-kata yang ingin kamu ingat…":"Write the words you want to remember…","Siapa yang mengucapkannya? (opsional)":"Who said it? (optional)","Tambah video":"Add video","Gagal menyimpan video.":"Couldn't save the video.","Menyimpan video…":"Saving video…","Berita":"News","Rekap":"Recap","Nama Kamu":"Your Name","Tempat aku mencatat setiap trade, menyimpan catatan, dan mengevaluasi hasilnya.":"This is where I journal every trade, keep my notes, and review my results.","Ganti foto":"Change photo","Kosongkan trade":"Clear trades","Yakin? Ketuk lagi":"Sure? Tap again","Reset posisi":"Reset position","Portofolio":"Portfolio","Total saldo":"Total balance","Belum ada akun.":"No accounts yet.","Selamat datang kembali,":"Welcome back,","Akun Kamu":"Your Accounts","Pilih akun untuk mulai mencatat trade.":"Select an account to start journaling your trades.","Saldo awal · kini":"Starting balance · now","Tambah akun":"Add account","Nama akun, mis. FundedNext":"Account name, e.g. FundedNext","Saldo awal ($)":"Starting balance ($)","‹ Akun":"‹ Accounts","Saldo":"Balance","Pair, mis. XAUUSD":"Pair, e.g. XAUUSD","Hasil (R)":"Result (R)","Hasil ($)":"Result ($)","Confluences (pisah dengan koma)":"Confluences (comma separated)","Alasan entry: setup, konfirmasi, kenapa masuk di level ini?":"Entry reason: setup, confirmation, why enter at this level?","Simpan trade":"Save trade","Belum ada trade di akun ini.":"No trades in this account yet.","Hapus?":"Delete?","Hapus":"Delete","Hapus akun":"Delete account","Isi nama akun.":"Enter an account name.","Isi tanggal, pair, dan hasil dalam R.":"Fill in date, pair, and result in R.","Cari catatan":"Search notes","Judul":"Title","Tidak ada yang cocok.":"No matches.","Belum ada catatan. Ketuk + untuk mulai menulis.":"No notes yet. Tap + to start writing.","Semua":"All","Catatan baru":"New note","Kembali":"Back","Tulis sesuatu…":"Write something…","Tambahkan berita high-impact yang kamu pantau. Waktu mengikuti jam perangkatmu.":"Add the high-impact news you follow. Times follow your device clock.","Berita berikutnya":"Next news","Belum ada berita terjadwal":"No scheduled news","Nama berita, mis. USD CPI":"News name, e.g. USD CPI","Tambah berita":"Add news","Belum ada berita. Tambahkan jadwal CPI, NFP, atau suku bunga.":"No news yet. Add CPI, NFP, or rate decision schedules.","lewat":"past","Isi nama berita dan waktunya.":"Enter the news name and time.","Laporan mingguan dari trade kamu.":"Weekly report from your trades.","Ganti tema":"Toggle theme","Laporan mingguan":"Weekly report","hari hijau":"green days","trade":"trades","Pergerakan":"Trajectory","Grafik kumulatif mingguan":"Cumulative weekly chart","Hari:":"Days:","Sertifikat":"Certificates","Tambahkan foto sertifikat funded-mu di sini.":"Add your funded certificate photos here.","Tambah foto":"Add photo","Foto sertifikat":"Certificate photo","Keterangan":"Caption","Tutup":"Close","Gagal menyimpan foto.":"Couldn't save the photo.","Tanggal":"Date","Teorema":"Theorem","Narative":"Narrative","Hasil trade — ketuk untuk menambah":"Trade results — tap to add","Belum ada trade.":"No trades yet.","Nilai R":"R values","Rata-rata holding (jam)":"Average holding (hours)","Pratinjau (siap tempel ke Discord)":"Preview (ready to paste into Discord)","Probabilitas = TP ÷ (TP + SL)":"Probability = TP ÷ (TP + SL)","Salin ke clipboard":"Copy to clipboard","Salin":"Copy","Disalin":"Copied","rata-rata":"average","Data":"Data","Backup terakhir":"Last backup","Belum pernah backup":"Never backed up","Sertakan video":"Include videos","Cadangkan":"Back up","Pulihkan":"Restore","Simpan backup":"Save backup","hari ini":"today","kemarin":"yesterday","hari lalu":"days ago","File backup tidak valid.":"Invalid backup file.","Data di aplikasi sekarang akan DITIMPA oleh file ini.":"Current app data will be OVERWRITTEN by this file.","Timpa data sekarang":"Overwrite current data","Batal":"Cancel","Gagal membuat backup.":"Couldn't create the backup.","Menyiapkan backup…":"Preparing backup…","Backup tanpa video: kata-kata dan poster tetap ikut, videonya tidak.":"Backups without videos keep the words and posters, not the videos.","catatan":"notes","media":"media","Min":"Sun","Sen":"Mon","Sel":"Tue","Rab":"Wed","Kam":"Thu","Jum":"Fri","Sab":"Sat"};
+var EN={"Beranda":"Home","Jurnal":"Journal","Akun":"Account","Abadi":"Timeless","Video dan kata-kata yang membuatmu tetap jalan.":"Videos and words that keep you going.","Belum ada video. Ketuk + untuk menambahkan video motivasimu.":"No videos yet. Tap + to add your motivation videos.","Tulis kata-kata yang ingin kamu ingat…":"Write the words you want to remember…","Siapa yang mengucapkannya? (opsional)":"Who said it? (optional)","Tambah video":"Add video","Gagal menyimpan video.":"Couldn't save the video.","Menyimpan video…":"Saving video…","Berita":"News","Rekap":"Recap","Nama Kamu":"Your Name","Tempat aku mencatat setiap trade, menyimpan catatan, dan mengevaluasi hasilnya.":"This is where I journal every trade, keep my notes, and review my results.","Ganti foto":"Change photo","Kosongkan trade":"Clear trades","Yakin? Ketuk lagi":"Sure? Tap again","Reset posisi":"Reset position","Portofolio":"Portfolio","Total saldo":"Total balance","Belum ada akun.":"No accounts yet.","Selamat datang kembali,":"Welcome back,","Akun Kamu":"Your Accounts","Pilih akun untuk mulai mencatat trade.":"Select an account to start journaling your trades.","Saldo awal · kini":"Starting balance · now","Tambah akun":"Add account","Nama akun, mis. FundedNext":"Account name, e.g. FundedNext","Saldo awal ($)":"Starting balance ($)","‹ Akun":"‹ Accounts","Saldo":"Balance","Pair, mis. XAUUSD":"Pair, e.g. XAUUSD","Hasil (R)":"Result (R)","Hasil ($)":"Result ($)","Confluences (pisah dengan koma)":"Confluences (comma separated)","Alasan entry: setup, konfirmasi, kenapa masuk di level ini?":"Entry reason: setup, confirmation, why enter at this level?","Simpan trade":"Save trade","Belum ada trade di akun ini.":"No trades in this account yet.","Hapus?":"Delete?","Hapus":"Delete","Hapus akun":"Delete account","Isi nama akun.":"Enter an account name.","Isi tanggal, pair, dan hasil dalam R.":"Fill in date, pair, and result in R.","Cari catatan":"Search notes","Judul":"Title","Tidak ada yang cocok.":"No matches.","Belum ada catatan. Ketuk + untuk mulai menulis.":"No notes yet. Tap + to start writing.","Semua":"All","Catatan baru":"New note","Kembali":"Back","Tulis sesuatu…":"Write something…","Tambahkan berita high-impact yang kamu pantau. Waktu mengikuti jam perangkatmu.":"Add the high-impact news you follow. Times follow your device clock.","Berita berikutnya":"Next news","Belum ada berita terjadwal":"No scheduled news","Nama berita, mis. USD CPI":"News name, e.g. USD CPI","Tambah berita":"Add news","Belum ada berita. Tambahkan jadwal CPI, NFP, atau suku bunga.":"No news yet. Add CPI, NFP, or rate decision schedules.","lewat":"past","Isi nama berita dan waktunya.":"Enter the news name and time.","Laporan mingguan dari trade kamu.":"Weekly report from your trades.","Ganti tema":"Toggle theme","Laporan mingguan":"Weekly report","hari hijau":"green days","trade":"trades","Pergerakan":"Trajectory","Grafik kumulatif mingguan":"Cumulative weekly chart","Hari:":"Days:","Sertifikat":"Certificates","Tambahkan foto sertifikat funded-mu di sini.":"Add your funded certificate photos here.","Tambah foto":"Add photo","Foto sertifikat":"Certificate photo","Keterangan":"Caption","Tutup":"Close","Gagal menyimpan foto.":"Couldn't save the photo.","Tanggal":"Date","Teorema":"Theorem","Narative":"Narrative","Hasil trade — ketuk untuk menambah":"Trade results — tap to add","Belum ada trade.":"No trades yet.","Nilai R":"R values","Rata-rata holding (jam)":"Average holding (hours)","Pratinjau (siap tempel ke Discord)":"Preview (ready to paste into Discord)","Probabilitas = TP ÷ (TP + SL)":"Probability = TP ÷ (TP + SL)","Salin ke clipboard":"Copy to clipboard","Salin":"Copy","Disalin":"Copied","rata-rata":"average","Data":"Data","Backup terakhir":"Last backup","Belum pernah backup":"Never backed up","Sertakan video":"Include videos","Cadangkan":"Back up","Pulihkan":"Restore","Simpan backup":"Save backup","hari ini":"today","kemarin":"yesterday","hari lalu":"days ago","File backup tidak valid.":"Invalid backup file.","Data di aplikasi sekarang akan DITIMPA oleh file ini.":"Current app data will be OVERWRITTEN by this file.","Timpa data sekarang":"Overwrite current data","Batal":"Cancel","Gagal membuat backup.":"Couldn't create the backup.","Menyiapkan backup…":"Preparing backup…","Backup tanpa video: kata-kata dan poster tetap ikut, videonya tidak.":"Backups without videos keep the words and posters, not the videos.","catatan":"notes","media":"media","Latihan":"Practice","Acak":"Shuffle","Ulang":"Replay","Putar":"Play","Jeda":"Pause","Sebelumnya":"Previous","Berikutnya":"Next","Kecepatan":"Speed","Min":"Sun","Sen":"Mon","Sel":"Tue","Rab":"Wed","Kam":"Thu","Jum":"Fri","Sab":"Sat"};
 function L(s){return LG=="en"&&EN[s]?EN[s]:s}
 function LC(){return LG=="en"?"en-US":"id-ID"}
 var CAP=[];
@@ -449,6 +464,132 @@ else if(b.id=="bkn"){BKP=null;drawB()}};
 $("bkc").onchange=function(e){if(e.target.id=="bkv")BKV=e.target.checked};
 $("bkf").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!="R1SK"||!o.S)throw 0;bkConfirm(o)}catch(x){toast(L("File backup tidak valid."))}};r.readAsText(f)};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+var PB=null,DUR=[7,7,6.5,5.5,8,9.5,7],
+PX={
+t1:["1 · Peta likuiditas Daily","1 · Map the Daily liquidity"],
+b1:["Petakan dulu. <b>External</b> = PDH &amp; PDL. <b>Internal</b> = FVG, OB, BB, RJB di dalam range.","Map it first. <b>External</b> = PDH &amp; PDL. <b>Internal</b> = FVG, OB, BB, RJB inside the range."],
+t2:["2 · Siapa yang kena duluan?","2 · Which one gets hit first?"],
+b2:["Internal atau External range Daily yang <b>di-hit duluan</b> menjadi <b>Key Level</b> kita.","Whichever Daily Internal or External range liquidity is <b>hit first</b> becomes our <b>Key Level</b>."],
+t3:["3 · Narasi lawan = Draw on Liquidity","3 · Opposite narrative = Draw on Liquidity"],
+b3IE:["<b>{Z}</b> Daily kena, jadi Key Level. Targetnya ke <b>external</b> di sisi lawan: <b>{T}</b>.","Daily <b>{Z}</b> is hit and becomes the Key Level. Target the opposite <b>external</b>: <b>{T}</b>."],
+b3EI:["<b>{P}</b> kena, jadi Key Level. Targetnya ke <b>internal</b> di sisi lawan: <b>{D}</b> (liquidity H1).","<b>{P}</b> is hit and becomes the Key Level. Target the opposite <b>internal</b>: <b>{D}</b> (H1 liquidity)."],
+b3OP:["<b>{Z}</b> kena, jadi Key Level. Targetnya <b>{D}</b> di sisi lawan. Sama-sama internal: <b>Order Pairing Range</b>.","<b>{Z}</b> is hit and becomes the Key Level. Target <b>{D}</b> on the other side. Both internal: <b>Order Pairing Range</b>."],
+t4:["4 · Tiga skenario Daily","4 · Three Daily scenarios"],
+b4:["Salah satunya harus <b>kena dulu</b> sebelum turun ke H1. Kali ini: <b>{S}</b>.","One of them must be <b>hit first</b> before dropping to H1. This time: <b>{S}</b>."],
+t5:["5 · Turun ke H1","5 · Drop to H1"],
+b5:["Cari <b>Directional Liquidity</b>. Setelah <b>liquidity H1 di-hit</b>, baru turun lagi.","Look for <b>Directional Liquidity</b>. Once the <b>H1 liquidity is hit</b>, drop down again."],
+t6:["6 · Turun ke M15/M5","6 · Drop to M15/M5"],
+b6:["Tunggu <b>konfirmasi entry (CISD)</b>: close menembus open seri candle sebelumnya. Entry, lalu <b>liq to liq</b>.","Wait for the <b>entry confirmation (CISD)</b>: a close beyond the open of the previous series. Enter, then <b>liq to liq</b>."],
+t7:["7 · Rangkuman &amp; cara reka ulang","7 · Summary &amp; how to re-create it"],
+b7:["Ulangi lima langkah ini di chart-mu. Putar variasi baru dengan tombol acak.","Repeat these five steps on your chart. Spin a new variation with the shuffle button."],
+q1:["Tebak dulu: mana yang <b>External</b> dan mana yang <b>Internal</b>?","Guess first: which are <b>External</b> and which are <b>Internal</b>?"],
+q2:["Tebak: level Daily mana yang <b>kena duluan</b>?","Guess: which Daily level gets <b>hit first</b>?"],
+q3:["Tebak: ke mana <b>narasi lawannya</b> (Draw on Liquidity)?","Guess: where does the <b>opposite narrative</b> (Draw on Liquidity) go?"],
+q4:["Tebak: ini termasuk skenario yang mana?","Guess: which scenario is this?"],
+q5:["Tebak: di H1, di mana <b>Directional Liquidity</b>-nya?","Guess: on H1, where is the <b>Directional Liquidity</b>?"],
+q6:["Tebak: di M5, kapan <b>CISD</b> terkonfirmasi?","Guess: on M5, when is the <b>CISD</b> confirmed?"],
+q7:["Tebak: sebutkan lima langkahnya berurutan.","Guess: name the five steps in order."],
+sc:{IE:["Internal → External","Internal → External"],EI:["External → Internal","External → Internal"],OP:["Order Pairing Range","Order Pairing Range"]},
+ans:["Lihat jawaban","Show answer"],
+c1:["Daily: tandai PDH/PDL & FVG/OB/BB/RJB","Daily: mark PDH/PDL & FVG/OB/BB/RJB"],
+c2:["Tunggu satu level kena = Key Level","Wait for one level hit = Key Level"],
+c3:["Target = sisi lawan (Draw on Liquidity)","Target = opposite side (Draw on Liquidity)"],
+c4:["H1: tunggu Directional Liquidity di-hit","H1: wait for Directional Liquidity hit"],
+c5:["M15/M5: CISD → entry → liq to liq","M15/M5: CISD → entry → liq to liq"],
+EQL:["EQUAL LOWS","EQUAL LOWS"],EQH:["EQUAL HIGHS","EQUAL HIGHS"]};
+function px(k){return PX[k][LG=="en"?1:0]}
+function psc(k){return PX.sc[k][LG=="en"?1:0]}
+function rng(a){return function(){a|=0;a=a+1831565813|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function walk(n,a,b,v,r,wv){var o=a,out=[],i,c,h,l;for(i=1;i<=n;i++){c=i==n?b:a+(b-a)*i/n+(r()-.5)*v*1.6+(wv?Math.sin(i*.85)*wv:0);h=Math.max(o,c)+r()*v*.7;l=Math.min(o,c)-r()*v*.7;out.push({o:o,h:h,l:l,c:c});o=c}return out}
+function pbGen(seed){var r=rng(seed),dir=r()<.5?1:-1,sc=["IE","EI","OP"][Math.floor(r()*3)],PDL=15+r()*6,PDH=80+r()*6,RH=PDH-PDL,nm=shuf(["FVG","OB","BB","RJB"],r),
+zs=[[.14,.23],[.37,.46],[.58,.67],[.79,.88]].map(function(f,i){return{n:nm[i],lo:PDL+RH*f[0],hi:PDL+RH*f[1]}}),key,dol,kt,dp,p0=(zs[2].hi+zs[3].lo)/2;
+if(sc=="IE"){key=zs[1];kt=key.hi-(key.hi-key.lo)*.35;dol={n:"PDH",p:PDH,ext:1};dp=PDH}
+else if(sc=="EI"){key={n:"PDL",p:PDL,ext:1};kt=PDL-3;dol=zs[2];dp=dol.lo}
+else{key=zs[0];kt=key.hi-(key.hi-key.lo)*.35;dol=zs[2];dp=dol.lo}
+var past=walk(18,p0-8,p0,4.2,r,8),app=walk(6,p0,kt+1.5,4,r),re=walk(5,kt,kt+(dp-kt)*.85,4,r);app[5].l=kt;
+var eq=36+r()*6,H=walk(4,56,eq+2,2.2,r);H[3].l=eq;H=H.concat(walk(5,eq+2,58,2.4,r),walk(4,58,eq+2,2.2,r));H[12].l=eq+.2;H.push({o:eq+2,h:eq+4,l:eq-5,c:eq+4});H=H.concat(walk(4,eq+4,eq+19,2.4,r));
+var q=38+r()*5,bsl=72+r()*6,so=q+9,M=walk(3,bsl-5,bsl-1,1.6,r);M[2].h=bsl;M=M.concat(walk(4,bsl-1,so,2.2,r),walk(3,so,q+2,1.6,r));M[8].l=q;M[9].l=q+.2;
+M.push({o:q+2,h:q+6,l:q-4.5,c:q+5.5});M.push({o:q+5.5,h:q+9,l:q+5,c:so-1.2});M.push({o:so-1.2,h:so+5.2,l:so-1.6,c:so+4.2});M=M.concat(walk(3,so+4.2,so+11,2,r));
+return{dir:dir,sc:sc,PDL:PDL,PDH:PDH,zs:zs,key:key,dol:dol,kt:kt,dp:dp,C:past.concat(app,re),H:H,eq:eq,M:M,so:so,sw:q-4.5,bsl:bsl,en:so+4.2,seed:seed}}
+function pV(p){var a=(p-PB.vlo)/(PB.vhi-PB.vlo);return PB.dir>0?282-a*250:28+a*250}
+function pnv(n){return PB.dir>0?n:(n=="PDL"?"PDH":n=="PDH"?"PDL":n)}
+function pc(x){return Math.max(0,Math.min(1,x))}
+function ptx(x,y,s,c,a,sz,w){return'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+(sz||9.5)+'" text-anchor="'+(a||"start")+'" font-weight="'+(w||500)+'" font-family="Helvetica Neue,Arial,sans-serif" letter-spacing=".6">'+s+"</text>"}
+function pchip(x,y,s,c,tc){var w=s.length*5.9+16;x=Math.max(w/2+4,Math.min(356-w/2,x));return'<g><rect x="'+(x-w/2)+'" y="'+(y-9)+'" width="'+w+'" height="18" rx="9" fill="'+c+'"/>'+ptx(x,y+3.4,s,tc||"#0b0c0d","middle",9,700)+"</g>"}
+function plv(p,s,op,c,lab,hl){var y=pV(p);return'<line x1="8" x2="352" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+(hl?2:1)+'" stroke-dasharray="'+(hl?"":"5 3")+'" opacity="'+op+'"/>'+(lab?ptx(350,y-3,s,c,"end",9,600):"")}
+function pzn(z,op,c,lab,hl,t){var a=pV(z.lo),b=pV(z.hi),y=Math.min(a,b),h=Math.abs(a-b);return'<rect x="8" y="'+y+'" width="344" height="'+h+'" fill="'+c+'" fill-opacity="'+(op*(hl?.2:.12))+'" stroke="'+c+'" stroke-opacity="'+(hl?(.65+.35*Math.sin(t*7)):op*.5)+'" stroke-width="'+(hl?2:1)+'"/>'+(lab?ptx(12,y+h/2+3.2,z.n,c,"start",9.5,700):"")}
+function pcd(c,i,N,f){var w=280/N,x=14+i*w+w/2,bw=Math.max(3,w*.6),o=c.o,cc=o+(c.c-o)*f,hh=o+(c.h-o)*f,ll=o+(c.l-o)*f,up=(cc>=o)===(PB.dir>0),ya=pV(o),yb=pV(cc),top=Math.min(ya,yb);
+return'<line x1="'+x+'" x2="'+x+'" y1="'+pV(hh)+'" y2="'+pV(ll)+'" stroke="#8f979c"/><rect x="'+(x-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+Math.max(1.2,Math.abs(ya-yb))+'" fill="'+(up?"#c9cfd3":"#0b0c0d")+'" stroke="#c9cfd3" stroke-width="1"/>'}
+function pcx(i,N){var w=280/N;return 14+i*w+w/2}
+function pbDraw(){var g=PB.g,s=PB.step,u=pc(PB.t/DUR[s]),t=PB.t,Lb=!(PB.prac&&!PB.rev),o="",C=g.C,N=C.length,i,f,ex="#cfd4d8",inn="#9aa9b2",MT="#7fd6a4",RD="#ff6b5e",nr,badge=["DAILY","DAILY","DAILY","DAILY","H1","M5","PLAYBOOK"][s];PB.vlo=s==4?g.eq-9:s==5?g.sw-6:g.PDL-10;PB.vhi=s==4?g.eq+26:s==5?g.bsl+5:g.PDH+8;
+for(i=1;i<4;i++)o+='<line x1="8" x2="352" y1="'+(i*70)+'" y2="'+(i*70)+'" stroke="#fff" stroke-opacity=".04"/>';
+o+=ptx(14,13,badge,"#aab0b4","start",9,700)+ptx(352,13,(g.dir>0?"▲ BULLISH":"▼ BEARISH"),"#6d7378","end",8.5,600);
+if(s<=2){nr=s==0?pc(u/.4)*18:s==1?18+pc(u/.7)*6:s==2?24+pc(u/.55)*5:29;
+for(i=0;i<N;i++){f=pc(nr-i);if(f>0)o+=pcd(C[i],i,N,f)}
+var ea=s==0?pc((u-.42)/.12):1;
+if(ea>0){o+=plv(g.PDH,pnv("PDH"),ea,ex,Lb);o+=plv(g.PDL,pnv("PDL"),ea,ex,Lb)}
+g.zs.forEach(function(z,k){var a=s==0?pc((u-.56-.09*k)/.09):1;if(a>0)o+=pzn(z,a,inn,Lb,0,t)});
+if(s==0&&Lb&&u>.88){o+=pchip(98,34,"EXTERNAL = PDH · PDL",ex)+pchip(120,52,"INTERNAL = FVG · OB · BB · RJB",inn)}
+var ka=s==1?pc((u-.68)/.2):s>=2?1:0;
+if(ka>0&&Lb){if(g.key.ext)o+=plv(g.key.p,"",ka,"#fff",0,1);else o+=pzn(g.key,ka,"#fff",0,1,t);if(Lb)o+=pchip(64,pV(g.kt)+(PB.dir>0?22:-22),"KEY LEVEL","#fff")}
+if(s==2){var da=pc((u-.65)/.2),pa=pc((u-.3)/.38),xk=pcx(23,N),yk=pV(g.kt),xd=pcx(28,N)+34,yd=pV(g.dp);
+if(pa>0&&Lb)o+='<path d="M'+xk+' '+yk+' Q'+(xk+70)+' '+((yk+yd)/2)+' '+xd+' '+yd+'" pathLength="1" fill="none" stroke="'+MT+'" stroke-width="2" stroke-dasharray="'+pa+' 2" stroke-linecap="round"/>';
+if(pa>.97&&Lb)o+='<path d="M'+xd+' '+yd+'l-4 '+(PB.dir>0?7:-7)+'h8Z" fill="'+MT+'"/>';
+if(da>0&&Lb){if(g.dol.ext)o+=plv(g.dp,"",da,MT,0,1);else o+=pzn(g.dol,da,MT,0,1,t);if(Lb)o+=pchip(262,yd+(PB.dir>0?-18:18),"DRAW ON LIQUIDITY",MT)}}}
+else if(s==3){nr=29;for(i=0;i<N;i++)o+='<g opacity=".12">'+pcd(C[i],i,N,1)+"</g>";
+var cur=["IE","EI","OP"].indexOf(g.sc);
+["IE","EI","OP"].forEach(function(k,j){var a=pc((u-.08*j)/.2),x=14+j*114,y=62+(1-a)*14,on=j==cur,c=on?"#fff":"#6d7378";
+o+='<g opacity="'+a+'"><rect x="'+x+'" y="'+y+'" width="106" height="150" rx="14" fill="'+(on?"#1a1d1f":"#101214")+'" stroke="'+c+'" stroke-width="'+(on?1.8:1)+'"/>';
+var zy=k=="EI"?y+36:y+98,ly=k=="IE"?y+34:k=="EI"?y+100:y+36;
+if(k=="IE")o+='<line x1="'+(x+16)+'" x2="'+(x+90)+'" y1="'+(y+34)+'" y2="'+(y+34)+'" stroke="'+(on?ex:c)+'" stroke-dasharray="5 3"/><rect x="'+(x+16)+'" y="'+(y+98)+'" width="74" height="16" fill="'+inn+'" fill-opacity=".25" stroke="'+inn+'"/>';
+if(k=="EI")o+='<line x1="'+(x+16)+'" x2="'+(x+90)+'" y1="'+(y+112)+'" y2="'+(y+112)+'" stroke="'+(on?ex:c)+'" stroke-dasharray="5 3"/><rect x="'+(x+16)+'" y="'+(y+30)+'" width="74" height="16" fill="'+inn+'" fill-opacity=".25" stroke="'+inn+'"/>';
+if(k=="OP")o+='<rect x="'+(x+16)+'" y="'+(y+98)+'" width="74" height="16" fill="'+inn+'" fill-opacity=".25" stroke="'+inn+'"/><rect x="'+(x+16)+'" y="'+(y+30)+'" width="74" height="16" fill="'+inn+'" fill-opacity=".25" stroke="'+inn+'"/>';
+o+='<path d="M'+(x+53)+' '+(y+92)+'V'+(y+56)+'" stroke="'+(on?MT:c)+'" stroke-width="2" stroke-linecap="round"/><path d="M'+(x+48)+' '+(y+62)+'l5 -8l5 8Z" fill="'+(on?MT:c)+'"/>'+ptx(x+53,y+136,k=="IE"?"I → E":k=="EI"?"E → I":"I → I",c,"middle",10,700)+"</g>"});
+o+=ptx(180,250,psc(g.sc),"#fff","middle",12,700)}
+else if(s==4){var H=g.H,N2=H.length;nr=pc(u/.7)*N2;for(i=0;i<N2;i++){f=pc(nr-i);if(f>0)o+=pcd(H[i],i,N2,f)}
+var pa2=pc((u-.12)/.15);if(pa2>0)o+=plv(g.eq,Lb?px(PB.dir>0?"EQL":"EQH"):"",pa2,ex,Lb);
+if(Lb&&u>.2&&u<.55)o+=pchip(120,pV(g.eq)+(PB.dir>0?22:-22),"DIRECTIONAL LIQUIDITY",ex);
+if(nr>13.4){var sx=pcx(13,N2),sy=pV(g.eq-5);o+='<circle cx="'+sx+'" cy="'+sy+'" r="'+(5+3*Math.abs(Math.sin(t*6)))+'" fill="none" stroke="'+RD+'" stroke-width="1.6"/>';if(Lb)o+=pchip(sx,sy+(PB.dir>0?20:-20),"H1 LIQUIDITY HIT",RD)}}
+else if(s==5){var M=g.M,N3=M.length;nr=pc(u/.68)*N3;for(i=0;i<N3;i++){f=pc(nr-i);if(f>0)o+=pcd(M[i],i,N3,f)}
+if(nr>3)o+=plv(g.bsl,"",.5,ex,0);
+if(nr>8)o+=plv(g.eq*0+M[9].l,"",.45,ex,0);
+var cx=pcx(14,N3);
+if(nr>10.6){var sx2=pcx(11,N3),sy2=pV(g.sw);o+='<circle cx="'+sx2+'" cy="'+sy2+'" r="'+(4+2*Math.abs(Math.sin(t*6)))+'" fill="none" stroke="'+RD+'" stroke-width="1.5"/>'}
+if(nr>12.8){var xs=pcx(3,N3),yc=pV(g.so);o+='<line x1="'+xs+'" x2="'+(pcx(13,N3)+6)+'" y1="'+yc+'" y2="'+yc+'" stroke="#fff" stroke-dasharray="4 3" stroke-width="1.2"/>';if(Lb)o+=pchip(pcx(7,N3),yc+(PB.dir>0?-16:16),"CISD","#fff")}
+if(nr>13.6){var xe=pcx(13,N3),ye=pV(g.en);o+='<path d="M'+xe+' '+(ye+(PB.dir>0?10:-10))+'l-5 '+(PB.dir>0?9:-9)+'h10Z" fill="#fff"/>';if(Lb)o+=pchip(xe-26,ye+(PB.dir>0?26:-26),"ENTRY","#fff")}
+var ra=pc((u-.8)/.15);if(ra>0){var sl=g.sw-1.5,tp=g.bsl,rr=((tp-g.en)/(g.en-sl)).toFixed(1),xe2=pcx(13,N3);
+o+='<line x1="'+xe2+'" x2="352" y1="'+pV(sl)+'" y2="'+pV(sl)+'" stroke="'+RD+'" stroke-dasharray="4 3" opacity="'+ra+'"/><line x1="'+xe2+'" x2="352" y1="'+pV(tp)+'" y2="'+pV(tp)+'" stroke="'+MT+'" stroke-dasharray="4 3" opacity="'+ra+'"/>';
+if(Lb)o+='<g opacity="'+ra+'">'+ptx(350,pV(sl)+(PB.dir>0?11:-4),"SL",RD,"end",9,700)+ptx(350,pV(tp)+(PB.dir>0?-4:11),"TP · liq to liq ≈ "+rr+"R",MT,"end",9,700)+"</g>"}}
+else{["c1","c2","c3","c4","c5"].forEach(function(k,j){var a=pc((u-.12*j)/.15),y=34+j*50;o+='<g opacity="'+a+'"><circle cx="34" cy="'+(y+14)+'" r="13" fill="none" stroke="'+(Lb?"#e4e8ea":"#6d7378")+'" stroke-width="1.6"/>'+ptx(34,y+18.5,j+1,"#e4e8ea","middle",12,700)+(Lb?ptx(58,y+18,px(k),"#e4e8ea","start",11.5,500):"")+"</g>"})}
+return o}
+function pbRender(){var sv=$("pbsv");sv.innerHTML=pbDraw();var fl=PB.flip?90*(1-pc(PB.t/.6)):0;$("pbw").firstChild.style.transform=fl?"rotateY("+fl.toFixed(1)+"deg)":""}
+function pbFill(x){var g=PB.g,e=g.dir>0?"PDH":"PDL";return x.replace("{Z}",g.key.n).replace("{T}",pnv(g.dol.n)).replace("{P}",pnv("PDL")).replace("{D}",g.dol.n).replace("{S}",psc(g.sc))}
+function pbCap(){var s=PB.step,i=s+1,g=PB.g,b;
+if(PB.prac&&!PB.rev)b="<p>"+px("q"+i)+'</p><button class="btn" id="pbq">'+px("ans")+"</button>";
+else b="<p>"+pbFill(i==3?px("b3"+g.sc):px("b"+i))+"</p>";
+$("pbc").innerHTML="<h3>"+px("t"+i)+"</h3>"+b}
+function pbDots(){var h="";for(var i=0;i<7;i++)h+='<button data-i="'+i+'" class="'+(i==PB.step?"on":i<PB.step?"dn":"")+'" aria-label="'+(i+1)+'"></button>';$("pbd").innerHTML=h}
+var PI={play:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',prev:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',next:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',rep:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg>'};
+function pbIcons(){$("pbl").innerHTML=PB.pl?PI.pause:PI.play;$("pbl").setAttribute("aria-label",L(PB.pl?"Jeda":"Putar"));$("pbv").innerHTML=PI.prev;$("pbx").innerHTML=PI.next;$("pbr2").innerHTML=PI.rep;$("pbs3").textContent=PB.sp+"×";$("pbp").classList.toggle("on",!!PB.prac)}
+function pbStep(i,fl){PB.step=i;PB.t=0;PB.rev=0;PB.flip=(fl===undefined?(i==0||i==4||i==5):fl)?1:0;pbCap();pbDots()}
+function pbLoop(ts){if(!PB)return;var dt=Math.min(.05,(ts-(PB.ts||ts))/1000);PB.ts=ts;if(PB.pl){PB.t+=dt*PB.sp;if(PB.t>DUR[PB.step]){if(PB.step<6)pbStep(PB.step+1);else{PB.pl=0;pbIcons()}}}pbRender();requestAnimationFrame(pbLoop)}
+function pbOpen(){PB={step:0,t:0,pl:1,sp:1,seed:(Date.now()%90000)+7,prac:0,rev:0,flip:1};PB.g=pbGen(PB.seed);PB.dir=PB.g.dir;
+$("pbk").setAttribute("aria-label",L("Kembali"));$("pbp").setAttribute("aria-label",L("Latihan"));$("pba").setAttribute("aria-label",L("Acak"));$("pbv").setAttribute("aria-label",L("Sebelumnya"));$("pbx").setAttribute("aria-label",L("Berikutnya"));$("pbr2").setAttribute("aria-label",L("Ulang"));$("pbs3").setAttribute("aria-label",L("Kecepatan"));
+pbIcons();pbStep(0,1);$("pbo").hidden=false;oOpen(pbFinish);requestAnimationFrame(pbLoop)}
+function pbFinish(){$("pbo").hidden=true;PB=null}
+function pbNew(){PB.seed=(PB.seed*7+13)%99991;PB.g=pbGen(PB.seed);PB.dir=PB.g.dir;PB.pl=1;pbStep(0,1);pbIcons()}
+$("pbn").onclick=pbOpen;
+$("pbk").onclick=oBack;
+$("pba").onclick=function(){if(PB)pbNew()};
+$("pbp").onclick=function(){if(!PB)return;PB.prac=PB.prac?0:1;PB.rev=0;pbCap();pbIcons()};
+$("pbl").onclick=function(){if(!PB)return;if(!PB.pl&&PB.step==6&&PB.t>=DUR[6]-.05)pbStep(0,1);PB.pl=PB.pl?0:1;pbIcons()};
+$("pbv").onclick=function(){if(PB&&PB.step>0)pbStep(PB.step-1)};
+$("pbx").onclick=function(){if(PB&&PB.step<6)pbStep(PB.step+1)};
+$("pbr2").onclick=function(){if(PB){PB.pl=1;pbStep(PB.step);pbIcons()}};
+$("pbs3").onclick=function(){if(PB){PB.sp=PB.sp==1?.6:PB.sp==.6?1.6:1;pbIcons()}};
+$("pbd").onclick=function(e){var b=e.target.closest("[data-i]");if(b&&PB)pbStep(+b.dataset.i)};
+$("pbc").onclick=function(e){if(e.target.id=="pbq"&&PB){PB.rev=1;pbCap()}};
 function draw(){drawHome();drawJ();drawL();drawN();drawR();drawT()}
 cap();load();var h=location.hash.slice(1);if(tabs.some(function(t){return t[0]==h}))tab=h;
 setMode();splash();
