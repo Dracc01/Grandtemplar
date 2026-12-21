@@ -100,7 +100,7 @@ jobs:
       - name: Latar belakang gelap
         run: |
           if [ -f capacitor.config.json ]; then
-            python3 -c "import json;c=json.load(open('capacitor.config.json'));c['backgroundColor']='#050606';c.setdefault('android',{})['backgroundColor']='#050606';json.dump(c,open('capacitor.config.json','w'),indent=2)"
+            python3 -c "import json;c=json.load(open('capacitor.config.json'));c['backgroundColor']='#050606';c.setdefault('android',{})['backgroundColor']='#050606';c.setdefault('plugins',{})['CapacitorHttp']={'enabled':True};json.dump(c,open('capacitor.config.json','w'),indent=2)"
           fi
       - run: npx cap add android
       - name: Kunci layar potret
